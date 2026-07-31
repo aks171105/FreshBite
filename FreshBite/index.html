@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshBite - Online Food Ordering Platform. Browse restaurants, explore menus, and order delicious food for delivery.">
+    <title>FreshBite - Online Food Ordering | Free Web Development Internship Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">🍕</span>
+                <span class="logo-text">FreshBite</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#restaurants" class="nav-link">Restaurants</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li>
+                    <a href="#cart" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="navCartCount">0</span>
+                    </a>
+                </li>
+                <li>
+                    <button class="btn btn-outline btn-sm" id="authBtn">Login</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section home-section">
+        <div class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">🍽️ Order Now · Free Delivery on ₹499+</span>
+                    <h1>Delicious Food,<br><span class="highlight">Delivered Fresh</span></h1>
+                    <p>Explore hundreds of restaurants and get your favorite meals delivered to your doorstep in minutes.</p>
+                    <div class="hero-actions">
+                        <a href="#menu" class="btn btn-primary">Browse Menu</a>
+                        <a href="#restaurants" class="btn btn-secondary">Find Restaurants</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <strong>500+</strong>
+                            <span>Restaurants</span>
+                        </div>
+                        <div class="stat">
+                            <strong>30 min</strong>
+                            <span>Avg. Delivery</span>
+                        </div>
+                        <div class="stat">
+                            <strong>4.8★</strong>
+                            <span>Rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=600&fit=crop" alt="Delicious pizza">
+                    <div class="floating-card card-1">
+                        <span>🍔</span>
+                        <div>
+                            <strong>Burger Combo</strong>
+                            <small>₹249 · 4.9★</small>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <span>🍕</span>
+                        <div>
+                            <strong>Margherita</strong>
+                            <small>₹399 · Best Seller</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Categories</h2>
+                <p>What are you craving today?</p>
+            </div>
+            <div class="categories-grid" id="categoriesGrid"></div>
+        </div>
+
+        <!-- Featured Dishes -->
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Dishes</h2>
+                <p>Handpicked favorites from top chefs</p>
+            </div>
+            <div class="dishes-grid" id="featuredDishes"></div>
+        </div>
+
+        <!-- Special Offers -->
+        <div class="container">
+            <div class="section-header">
+                <h2>Special Offers</h2>
+                <p>Save more on every order</p>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-icon">🎉</div>
+                    <h3>First Order</h3>
+                    <p>Get 50% off up to ₹150 on your first order</p>
+                    <code class="coupon-code">FRESH50</code>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon">🚚</div>
+                    <h3>Free Delivery</h3>
+                    <p>Free delivery on orders above ₹499</p>
+                    <code class="coupon-code">FREEDEL</code>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon">💰</div>
+                    <h3>Weekend Deal</h3>
+                    <p>Flat ₹100 off on weekend orders</p>
+                    <code class="coupon-code">WEEKEND100</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurants Section -->
+    <section id="restaurants" class="section restaurants-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Restaurants Near You</h2>
+                <p>Discover the best places to order from</p>
+            </div>
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label for="cuisineFilter">Cuisine</label>
+                    <select id="cuisineFilter">
+                        <option value="all">All Cuisines</option>
+                        <option value="Indian">Indian</option>
+                        <option value="Italian">Italian</option>
+                        <option value="Chinese">Chinese</option>
+                        <option value="American">American</option>
+                        <option value="Mexican">Mexican</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="ratingFilter">Min Rating</label>
+                    <select id="ratingFilter">
+                        <option value="0">Any Rating</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="4.5">4.5+ Stars</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceFilter">Price</label>
+                    <select id="priceFilter">
+                        <option value="all">Any Price</option>
+                        <option value="budget">Budget (₹)</option>
+                        <option value="mid">Mid-range (₹₹)</option>
+                        <option value="premium">Premium (₹₹₹)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="restaurants-grid" id="restaurantsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Menu</h2>
+                <p>Explore our delicious offerings</p>
+            </div>
+            <div class="menu-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="menuSearch" placeholder="Search dishes...">
+                </div>
+                <div class="dietary-filters">
+                    <button class="filter-btn active" data-diet="all">All</button>
+                    <button class="filter-btn" data-diet="veg">
+                        <span class="veg-dot"></span> Veg
+                    </button>
+                    <button class="filter-btn" data-diet="nonveg">
+                        <span class="nonveg-dot"></span> Non-Veg
+                    </button>
+                    <button class="filter-btn" data-diet="vegan">Vegan</button>
+                    <button class="filter-btn" data-diet="glutenfree">Gluten-Free</button>
+                </div>
+            </div>
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart" class="section cart-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Cart</h2>
+                <p>Review your order before checkout</p>
+            </div>
+            <div class="cart-layout">
+                <div class="cart-items" id="cartItems">
+                    <div class="empty-cart" id="emptyCart">
+                        <i class="fas fa-shopping-basket"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some delicious items from our menu!</p>
+                        <a href="#menu" class="btn btn-primary">Browse Menu</a>
+                    </div>
+                </div>
+                <div class="cart-summary" id="cartSummary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span id="deliveryFee">₹40</span>
+                    </div>
+                    <div class="summary-row discount-row" id="discountRow" style="display:none;">
+                        <span>Discount</span>
+                        <span id="discountAmount">-₹0</span>
+                    </div>
+                    <div class="coupon-input">
+                        <input type="text" id="couponInput" placeholder="Enter coupon code">
+                        <button class="btn btn-outline btn-sm" id="applyCoupon">Apply</button>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span id="cartTotal">₹0</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="proceedCheckout" disabled>
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout" class="section checkout-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Checkout</h2>
+                <p>Complete your order details</p>
+            </div>
+            <div class="checkout-layout">
+                <form class="checkout-form" id="checkoutForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> Delivery Address</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required placeholder="+91 98765 43210">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Street Address</label>
+                            <input type="text" id="address" required placeholder="123 Main Street, Apt 4B">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required placeholder="Chennai">
+                            </div>
+                            <div class="form-group">
+                                <label for="pincode">Pincode</label>
+                                <input type="text" id="pincode" required placeholder="600001">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-clock"></i> Delivery Time</h3>
+                        <div class="delivery-options" id="deliveryOptions">
+                            <label class="delivery-option">
+                                <input type="radio" name="deliveryTime" value="asap" checked>
+                                <span class="option-card">
+                                    <strong>ASAP</strong>
+                                    <small>30-45 mins</small>
+                                </span>
+                            </label>
+                            <label class="delivery-option">
+                                <input type="radio" name="deliveryTime" value="schedule">
+                                <span class="option-card">
+                                    <strong>Schedule</strong>
+                                    <small>Pick a time</small>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="form-group" id="scheduleTimeGroup" style="display:none;">
+                            <label for="scheduleTime">Select Time</label>
+                            <input type="datetime-local" id="scheduleTime">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <span><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="upi">
+                                <span><i class="fas fa-mobile-alt"></i> UPI</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card">
+                                <span><i class="fas fa-credit-card"></i> Credit/Debit Card</span>
+                            </label>
+                        </div>
+                        <div class="payment-details" id="paymentDetails" style="display:none;"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        <i class="fas fa-check-circle"></i> Place Order
+                    </button>
+                </form>
+
+                <div class="checkout-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutItems"></div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="checkoutSubtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span id="checkoutDelivery">₹40</span>
+                    </div>
+                    <div class="summary-row discount-row" id="checkoutDiscountRow" style="display:none;">
+                        <span>Discount</span>
+                        <span id="checkoutDiscount">-₹0</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span id="checkoutTotal">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Section -->
+    <section id="account" class="section account-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>My Account</h2>
+                <p>Manage your profile and orders</p>
+            </div>
+            <div class="account-layout" id="accountContent">
+                <div class="account-guest" id="accountGuest">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>Please log in to view your account</h3>
+                    <p>Access order history, saved addresses, and wishlist</p>
+                    <button class="btn btn-primary" id="accountLoginBtn">Login / Register</button>
+                </div>
+                <div class="account-dashboard" id="accountDashboard" style="display:none;">
+                    <div class="account-sidebar">
+                        <div class="profile-card">
+                            <div class="profile-avatar" id="profileAvatar">U</div>
+                            <h3 id="profileName">User</h3>
+                            <p id="profileEmail">user@email.com</p>
+                        </div>
+                        <nav class="account-nav">
+                            <button class="account-tab active" data-tab="orders">
+                                <i class="fas fa-receipt"></i> Order History
+                            </button>
+                            <button class="account-tab" data-tab="addresses">
+                                <i class="fas fa-map-marker-alt"></i> Saved Addresses
+                            </button>
+                            <button class="account-tab" data-tab="wishlist">
+                                <i class="fas fa-heart"></i> Wishlist
+                            </button>
+                            <button class="account-tab" data-tab="tracking">
+                                <i class="fas fa-truck"></i> Track Order
+                            </button>
+                            <button class="btn btn-outline btn-block" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </nav>
+                    </div>
+                    <div class="account-main">
+                        <div class="account-panel active" id="panel-orders">
+                            <h3>Order History</h3>
+                            <div id="orderHistory"></div>
+                        </div>
+                        <div class="account-panel" id="panel-addresses">
+                            <h3>Saved Addresses</h3>
+                            <div id="savedAddresses"></div>
+                            <button class="btn btn-outline btn-sm" id="addAddressBtn">
+                                <i class="fas fa-plus"></i> Add Address
+                            </button>
+                        </div>
+                        <div class="account-panel" id="panel-wishlist">
+                            <h3>My Wishlist</h3>
+                            <div id="wishlistItems" class="wishlist-grid"></div>
+                        </div>
+                        <div class="account-panel" id="panel-tracking">
+                            <h3>Track Your Order</h3>
+                            <div id="orderTracking"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About FreshBite</h2>
+                <p>Our story of bringing joy through food</p>
+            </div>
+            <div class="about-content">
+                <div class="about-story">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop" alt="Restaurant interior">
+                    <div class="about-text">
+                        <h3>Our Story</h3>
+                        <p>Founded in 2020, FreshBite started with a simple mission: make great food accessible to everyone. What began as a small delivery service in Chennai has grown into a platform connecting food lovers with hundreds of restaurants across India.</p>
+                        <p>We believe that good food is the foundation of genuine happiness. Every meal we deliver is a step toward bringing people together, one delicious bite at a time.</p>
+                    </div>
+                </div>
+                <div class="team-grid">
+                    <h3>Meet Our Team</h3>
+                    <div class="team-cards">
+                        <div class="team-card">
+                            <div class="team-avatar">👨‍🍳</div>
+                            <h4>Arjun Mehta</h4>
+                            <span>Founder & CEO</span>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar">👩‍💼</div>
+                            <h4>Priya Sharma</h4>
+                            <span>Head of Operations</span>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar">👨‍💻</div>
+                            <h4>Rahul Kumar</h4>
+                            <span>Tech Lead</span>
+                        </div>
+                        <div class="team-card">
+                            <div class="team-avatar">👩‍🍳</div>
+                            <h4>Ananya Reddy</h4>
+                            <span>Head Chef Partner</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="awards-section">
+                    <h3>Awards & Recognition</h3>
+                    <div class="awards-grid">
+                        <div class="award-card">
+                            <i class="fas fa-trophy"></i>
+                            <h4>Best Food Delivery 2024</h4>
+                            <p>Food Tech Awards India</p>
+                        </div>
+                        <div class="award-card">
+                            <i class="fas fa-star"></i>
+                            <h4>Top Rated App</h4>
+                            <p>4.8★ on App Store & Play Store</p>
+                        </div>
+                        <div class="award-card">
+                            <i class="fas fa-leaf"></i>
+                            <h4>Green Delivery Initiative</h4>
+                            <p>Eco-Friendly Packaging Award 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>123 Food Street, T. Nagar<br>Chennai, Tamil Nadu 600017</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon - Sun: 8:00 AM - 11:00 PM<br>Delivery available 24/7</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 96000 95045<br>mail@freeinternships.in</p>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.994257130979!2d80.227432!3d13.041431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5266e7c8b8b8b9%3A0x1234567890abcdef!2sT.%20Nagar%2C%20Chennai!5e0!3m2!1sen!2sin!4v1234567890"
+                            width="100%" height="200" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"
+                            title="FreshBite Location Map">
+                        </iframe>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" required placeholder="you@email.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" required placeholder="How can we help?">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" rows="5" required placeholder="Write your message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">🍕</span>
+                        <span class="logo-text">FreshBite</span>
+                    </div>
+                    <p>Delivering happiness, one meal at a time.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#menu">Menu</a>
+                    <a href="#restaurants">Restaurants</a>
+                    <a href="#about">About Us</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="#contact">Contact</a>
+                    <a href="#account">My Account</a>
+                    <a href="#cart">Cart</a>
+                    <a href="#checkout">Checkout</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Task Info</h4>
+                    <p>Task ID: WD-EC-001</p>
+                    <p>Student Code: DAS-EC-001</p>
+                    <p>Data Alcott Systems</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FreshBite · Free Web Development Internship Online · <a href="https://www.freeinternships.in/blog/">freeinternships.in</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content product-modal">
+            <button class="modal-close" id="closeProductModal">&times;</button>
+            <div id="productDetail"></div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content auth-modal">
+            <button class="modal-close" id="closeAuthModal">&times;</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-auth="login">Login</button>
+                <button class="auth-tab" data-auth="register">Register</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <form id="registerForm" class="auth-form" style="display:none;">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required placeholder="Min 6 characters" minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal" id="orderSuccessModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-modal">
+            <div class="success-icon">✅</div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Your order <strong id="orderIdDisplay">#FB001</strong> has been confirmed.</p>
+            <p id="orderEta">Estimated delivery: 30-45 minutes</p>
+            <div class="success-actions">
+                <button class="btn btn-primary" id="trackOrderBtn">Track Order</button>
+                <button class="btn btn-outline" id="continueShoppingBtn">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
